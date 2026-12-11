@@ -1,0 +1,7 @@
+" Image-wide vim defaults, baked in by the Dockerfile.
+syntax on
+set number
+set expandtab shiftwidth=2 softtabstop=2
+set hlsearch incsearch
+set mouse=
+set backspace=indent,eol,start
