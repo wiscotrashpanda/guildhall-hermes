@@ -18,22 +18,26 @@ RUN apt-get -o Acquire::Retries=3 update && \
         ${EXTRA_APT_PACKAGES} && \
     rm -rf /var/lib/apt/lists/*
 
-# Claude Code, installed system-wide into /usr/local (root-owned, on PATH for
-# every user). Upstream ships node/npm as /usr/local/bin symlinks into its own
-# toolchain store, so --prefix keeps the install out of that store.
-# Pin with --build-arg CLAUDE_CODE_VERSION=x.y.z for reproducible builds.
-# The image's npm blocks install scripts by default; Claude Code's postinstall
-# is what fetches the native binary, so it is allowed explicitly (and only it).
-ARG CLAUDE_CODE_VERSION=latest
-RUN npm install -g --prefix /usr/local --no-audit --no-fund \
-        --allow-scripts=@anthropic-ai/claude-code \
-        "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" && \
-    npm cache clean --force && \
-    claude --version
+# Claude Code install: disabled, the agent uses API keys instead.
+# Uncomment this block to bake the Claude Code CLI back into the image.
+#
+# # Claude Code, installed system-wide into /usr/local (root-owned, on PATH for
+# # every user). Upstream ships node/npm as /usr/local/bin symlinks into its own
+# # toolchain store, so --prefix keeps the install out of that store.
+# # Pin with --build-arg CLAUDE_CODE_VERSION=x.y.z for reproducible builds.
+# # The image's npm blocks install scripts by default; Claude Code's postinstall
+# # is what fetches the native binary, so it is allowed explicitly (and only it).
+# ARG CLAUDE_CODE_VERSION=latest
+# RUN npm install -g --prefix /usr/local --no-audit --no-fund \
+#         --allow-scripts=@anthropic-ai/claude-code \
+#         "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" && \
+#     npm cache clean --force && \
+#     claude --version
+#
+# # The install is root-owned and the root filesystem resets on every container
+# # recreate, so self-updates can't stick: update by rebuilding the image instead.
+# ENV DISABLE_AUTOUPDATER=1
 
-# The install is root-owned and the root filesystem resets on every container
-# recreate, so self-updates can't stick: update by rebuilding the image instead.
-ENV DISABLE_AUTOUPDATER=1
 ENV EDITOR=vim
 
 # Image-wide vim defaults (per-user ~/.vimrc in /opt/data still wins).
