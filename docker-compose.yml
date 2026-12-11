@@ -1,4 +1,4 @@
-# Hermes Agent (custom image: upstream + Claude Code + vim/nano).
+# Hermes Agent (custom image: upstream + vim/nano).
 #
 # Same as the stock compose file on the VPS except that the image is built
 # from ./Dockerfile on top of nousresearch/hermes-agent:${HERMES_VERSION}.
@@ -7,7 +7,7 @@
 #   docker compose build --pull
 #   docker compose up -d
 #
-# HERMES_VERSION and CLAUDE_CODE_VERSION come from .env (see .env.example).
+# HERMES_VERSION comes from .env (see .env.example).
 
 services:
   hermes:
@@ -15,7 +15,6 @@ services:
       context: .
       args:
         HERMES_VERSION: ${HERMES_VERSION:-v1.0.2}
-        CLAUDE_CODE_VERSION: ${CLAUDE_CODE_VERSION:-latest}
     image: guildhall-hermes:${HERMES_VERSION:-v1.0.2}
     container_name: guildhall-hermes
     restart: unless-stopped
