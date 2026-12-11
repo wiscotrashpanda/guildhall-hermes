@@ -22,8 +22,11 @@ RUN apt-get -o Acquire::Retries=3 update && \
 # every user). Upstream ships node/npm as /usr/local/bin symlinks into its own
 # toolchain store, so --prefix keeps the install out of that store.
 # Pin with --build-arg CLAUDE_CODE_VERSION=x.y.z for reproducible builds.
+# The image's npm blocks install scripts by default; Claude Code's postinstall
+# is what fetches the native binary, so it is allowed explicitly (and only it).
 ARG CLAUDE_CODE_VERSION=latest
 RUN npm install -g --prefix /usr/local --no-audit --no-fund \
+        --allow-scripts=@anthropic-ai/claude-code \
         "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" && \
     npm cache clean --force && \
     claude --version
