@@ -1,4 +1,4 @@
-# Custom Hermes Agent image: upstream + Claude Code + editors.
+# Custom Hermes Agent image: upstream + editors.
 #
 # Only adds layers on top of the upstream image. ENTRYPOINT, CMD, the s6
 # supervision tree and the /opt/data volume are inherited untouched, so it is
@@ -19,7 +19,8 @@ RUN apt-get -o Acquire::Retries=3 update && \
     rm -rf /var/lib/apt/lists/*
 
 # Claude Code install: disabled, the agent uses API keys instead.
-# Uncomment this block to bake the Claude Code CLI back into the image.
+# Uncomment this block to bake the Claude Code CLI back into the image, and
+# pass CLAUDE_CODE_VERSION as a build arg in docker-compose.yml to pin it.
 #
 # # Claude Code, installed system-wide into /usr/local (root-owned, on PATH for
 # # every user). Upstream ships node/npm as /usr/local/bin symlinks into its own
